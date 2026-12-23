@@ -70,10 +70,15 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:2px}
   <div id="note" hidden>This device has no Hebrew voice yet, so Hebrew words may be silent or read in English. Add a Hebrew voice in your device’s language or speech settings, or try Chrome or Safari on a phone.</div>
 
   <div class="chips" id="cats">
-    <button class="chip" data-c="all" aria-pressed="true">All 100</button>
+    <button class="chip" data-c="all" aria-pressed="true">All</button>
     <button class="chip" data-c="animals" aria-pressed="false">🐶 Animals</button>
     <button class="chip" data-c="food" aria-pressed="false">🍎 Food</button>
     <button class="chip" data-c="things" aria-pressed="false">🚗 Things</button>
+    <button class="chip" data-c="verbs" aria-pressed="false">🏃 Verbs</button>
+    <button class="chip" data-c="colors" aria-pressed="false">🎨 Colors</button>
+    <button class="chip" data-c="family" aria-pressed="false">👪 Family</button>
+    <button class="chip" data-c="feelings" aria-pressed="false">😄 Feelings</button>
+    <button class="chip" data-c="numbers" aria-pressed="false">🔢 Numbers</button>
   </div>
 
   <section id="learn">
@@ -130,7 +135,27 @@ const W=[
 ["book","📖","סֵפֶר","things"],["house","🏠","בַּיִת","things"],["door","🚪","דֶּלֶת","things"],["bed","🛏️","מִטָּה","things"],["chair","🪑","כִּסֵּא","things"],
 ["clock","⏰","שָׁעוֹן","things"],["phone","📞","טֶלֶפוֹן","things"],["key","🔑","מַפְתֵּחַ","things"],["hat","👒","כּוֹבַע","things"],["shoe","👟","נַעַל","things"],
 ["shirt","👕","חֻלְצָה","things"],["glasses","👓","מִשְׁקָפַיִם","things"],["umbrella","☂️","מִטְרִיָּה","things"],["gift","🎁","מַתָּנָה","things"],["heart","❤️","לֵב","things"],
-["hand","✋","יָד","things"],["eye","👁️","עַיִן","things"],["nose","👃","אַף","things"],["ear","👂","אֹזֶן","things"],["mouth","👄","פֶּה","things"]
+["hand","✋","יָד","things"],["eye","👁️","עַיִן","things"],["nose","👃","אַף","things"],["ear","👂","אֹזֶן","things"],["mouth","👄","פֶּה","things"],
+["run","🏃","לָרוּץ","verbs"],["walk","🚶","לָלֶכֶת","verbs"],["jump","🤸","לִקְפֹּץ","verbs"],["sit","💺","לָשֶׁבֶת","verbs"],["stand","🧍","לַעֲמֹד","verbs"],
+["eat","🍽️","לֶאֱכֹל","verbs"],["drink","🥤","לִשְׁתּוֹת","verbs"],["sleep","😴","לִישֹׁן","verbs"],["wake up","🌅","לְהִתְעוֹרֵר","verbs"],["swim","🏊","לִשְׂחוֹת","verbs"],
+["fly","🕊️","לָעוּף","verbs"],["climb","🧗","לְטַפֵּס","verbs"],["dance","💃","לִרְקֹד","verbs"],["sing","🎤","לָשִׁיר","verbs"],["laugh","😂","לִצְחֹק","verbs"],
+["cry","😢","לִבְכּוֹת","verbs"],["smile","😊","לְחַיֵּךְ","verbs"],["hug","🤗","לְחַבֵּק","verbs"],["kiss","😘","לְנַשֵּׁק","verbs"],["clap","👏","לִמְחֹא כַּפַּיִם","verbs"],
+["wave","👋","לְנַפְנֵף","verbs"],["look","👀","לְהַסְתַּכֵּל","verbs"],["listen","🎧","לְהַקְשִׁיב","verbs"],["talk","🗣️","לְדַבֵּר","verbs"],["read","📚","לִקְרֹא","verbs"],
+["write","✏️","לִכְתֹּב","verbs"],["draw","🖍️","לְצַיֵּר","verbs"],["play","🧸","לְשַׂחֵק","verbs"],["open","📂","לִפְתֹּחַ","verbs"],["close","📕","לִסְגֹּר","verbs"],
+["give","🤲","לָתֵת","verbs"],["share","🤝","לְשַׁתֵּף","verbs"],["throw","⚾","לִזְרֹק","verbs"],["catch","🧤","לִתְפֹּס","verbs"],["kick","🦵","לִבְעֹט","verbs"],
+["wash","🧼","לִרְחֹץ","verbs"],["brush","🪥","לְצַחְצֵחַ","verbs"],["cook","🍳","לְבַשֵּׁל","verbs"],["clean","🧹","לְנַקּוֹת","verbs"],["cut","✂️","לָגְזֹר","verbs"],
+["build","🧱","לִבְנוֹת","verbs"],["paint","🎨","לִצְבֹּעַ","verbs"],["ride","🚴","לִרְכֹּב","verbs"],["hide","🙈","לְהִסְתַּתֵּר","verbs"],["find","🔍","לִמְצֹא","verbs"],
+["think","🤔","לַחֲשֹׁב","verbs"],["wait","⏳","לְחַכּוֹת","verbs"],["help","🙌","לַעֲזֹר","verbs"],["shout","📢","לִצְעֹק","verbs"],["whisper","🤫","לִלְחֹשׁ","verbs"],
+["sneeze","🤧","לְהִתְעַטֵּשׁ","verbs"],["yawn","🥱","לְפַהֵק","verbs"],["shower","🚿","לְהִתְקַלֵּחַ","verbs"],["get dressed","👗","לְהִתְלַבֵּשׁ","verbs"],["stop","🛑","לַעֲצֹר","verbs"],
+["buy","🛍️","לִקְנוֹת","verbs"],["turn on","💡","לְהַדְלִיק","verbs"],["mix","🥣","לְעָרֵב","verbs"],["plant","🌱","לִנְטֹעַ","verbs"],["go fishing","🎣","לָדוּג","verbs"],
+["red","🔴","אָדֹם","colors"],["blue","🔵","כָּחֹל","colors"],["green","🟢","יָרֹק","colors"],["yellow","🟡","צָהֹב","colors"],["orange color","🟠","כָּתֹם","colors"],
+["purple","🟣","סָגֹל","colors"],["brown","🟤","חוּם","colors"],["black","⚫","שָׁחֹר","colors"],["white","⚪","לָבָן","colors"],["pink","🎀","וָרֹד","colors"],
+["mom","👩","אִמָּא","family"],["dad","👨","אַבָּא","family"],["baby","👶","תִּינוֹק","family"],["grandma","👵","סַבְתָּא","family"],["grandpa","👴","סַבָּא","family"],
+["boy","👦","יֶלֶד","family"],["girl","👧","יַלְדָּה","family"],["family","👪","מִשְׁפָּחָה","family"],["friend","🧑‍🤝‍🧑","חָבֵר","family"],["doctor","👨‍⚕️","רוֹפֵא","family"],
+["happy","😄","שָׂמֵחַ","feelings"],["sad","🙁","עָצוּב","feelings"],["angry","😠","כּוֹעֵס","feelings"],["scared","😨","מְפֻחָד","feelings"],["tired","😪","עָיֵף","feelings"],
+["hungry","🤤","רָעֵב","feelings"],["surprised","😮","מֻפְתָּע","feelings"],["sick","🤒","חוֹלֶה","feelings"],["cold","🥶","קַר","feelings"],["hot","🥵","חַם","feelings"],
+["one","1️⃣","אַחַת","numbers"],["two","2️⃣","שְׁתַּיִם","numbers"],["three","3️⃣","שָׁלוֹשׁ","numbers"],["four","4️⃣","אַרְבַּע","numbers"],["five","5️⃣","חָמֵשׁ","numbers"],
+["six","6️⃣","שֵׁשׁ","numbers"],["seven","7️⃣","שֶׁבַע","numbers"],["eight","8️⃣","שְׁמוֹנֶה","numbers"],["nine","9️⃣","תֵּשַׁע","numbers"],["ten","🔟","עֶשֶׂר","numbers"]
 ];
 const $=s=>document.querySelector(s);
 const strip=s=>s.replace(/[\u0591-\u05C7]/g,'');
