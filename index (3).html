@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Word Friends – English and עברית</title>
+<meta name="claude:search" content="A simple picture-and-sound word game for toddlers. Tap a picture to hear its name in English and Hebrew, then play a quiz: hear a word in one language and tap the matching picture. Bright, chunky and colourful, like a first picture-word flashcard app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f3ff;--panel:#ffffff;--ink:#23224a;--muted:#5d5c86;--sun:#ffcf3f;--red:#ff5d4a;--green:#2fbf78;--grape:#7a5cff;--tab:#cfe5fa;--sat:50%;--lit:90%;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16163a;--panel:#26265a;--ink:#f6f4ff;--muted:#b9b7e6;--tab:#2f2f6b;--lit:28%;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16163a;--panel:#26265a;--ink:#f6f4ff;--muted:#b9b7e6;--tab:#2f2f6b;--lit:28%;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Varela Round","Arial Rounded MT Bold",system-ui,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:560px;padding:14px 14px 28px}
+h1{margin:4px 0 2px;font-size:30px;text-align:center;letter-spacing:.2px}
+h1 span{color:var(--grape)}
+.sub{margin:0 0 12px;text-align:center;color:var(--muted);font-size:16px}
+.tabs{display:flex;gap:8px;background:var(--tab);padding:6px;border-radius:22px;margin-bottom:14px}
+.tabs button{flex:1;border:0;border-radius:16px;padding:12px 8px;font:inherit;font-size:19px;color:var(--ink);background:transparent;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--sun);color:#23224a;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+button:focus-visible{outline:4px solid var(--grape);outline-offset:2px}
+#note{background:#fff0c2;color:#5a4300;border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.stage{background:var(--panel);border-radius:28px;padding:16px;text-align:center;margin-bottom:14px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.big{font-size:96px;line-height:1.1;min-height:106px}
+.say{display:block;width:100%;margin:8px 0 0;border:0;border-radius:20px;padding:14px 12px;font:inherit;font-size:30px;color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.say:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.say.en{background:var(--grape)}
+.say.he{background:var(--green);direction:rtl}
+.hint{font-size:20px;color:var(--muted);margin:6px 0 2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{border:0;border-radius:22px;padding:10px 4px;background:hsl(var(--h) var(--sat) var(--lit));color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;gap:2px}
+.card:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.14)}
+.card[aria-pressed="true"]{outline:4px solid var(--ink)}
+.card .e{font-size:46px;line-height:1.15}
+.card .w{font-size:16px}
+.card .h{font-size:18px;direction:rtl}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;background:var(--tab);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:20px}
+.langbadge{font-size:15px;color:var(--muted)}
+.ask{width:120px;height:120px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:52px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.ask:active{transform:translateY(3px)}
+.word{font-size:26px;margin:8px 0 0;min-height:36px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.opt{border:0;border-radius:24px;padding:14px 0;background:var(--panel);font-size:56px;line-height:1.1;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.14)}
+.opt:active{transform:translateY(3px)}
+.opt.win{background:var(--green);animation:pop .5s}
+.opt.wobble{animation:wob .4s}
+.reveal{min-height:34px;font-size:22px;margin:12px 0 0;text-align:center}
+.next{margin-top:10px;border:0;border-radius:18px;padding:12px 22px;font:inherit;font-size:20px;background:var(--sun);color:#23224a;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes wob{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.opt.win,.opt.wobble{animation:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Word <span>Friends</span> · חברים</h1>
+  <p class="sub">Tap a picture. Hear it in English and Hebrew.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tLearn" aria-selected="true">Learn</button>
+    <button role="tab" id="tPlay" aria-selected="false">Play</button>
+  </div>
+  <div id="note" hidden>This device has no Hebrew voice yet, so Hebrew words may be silent or read in English. Add a Hebrew voice in your device’s language or speech settings, or try Chrome or Safari on a phone.</div>
+
+  <div class="chips" id="cats">
+    <button class="chip" data-c="all" aria-pressed="true">All</button>
+    <button class="chip" data-c="animals" aria-pressed="false">🐶 Animals</button>
+    <button class="chip" data-c="food" aria-pressed="false">🍎 Food</button>
+    <button class="chip" data-c="things" aria-pressed="false">🚗 Things</button>
+    <button class="chip" data-c="verbs" aria-pressed="false">🏃 Verbs</button>
+    <button class="chip" data-c="colors" aria-pressed="false">🎨 Colors</button>
+    <button class="chip" data-c="family" aria-pressed="false">👪 Family</button>
+    <button class="chip" data-c="feelings" aria-pressed="false">😄 Feelings</button>
+    <button class="chip" data-c="numbers" aria-pressed="false">🔢 Numbers</button>
+  </div>
+
+  <section id="learn">
+    <div class="stage">
+      <div class="big" id="lBig">👆</div>
+      <p class="hint" id="lHint">Pick a picture</p>
+      <button class="say en" id="lEn" hidden></button>
+      <button class="say he" id="lHe" hidden></button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="chips" id="modes">
+      <button class="chip" data-m="en2he" aria-pressed="false">Hear English</button>
+      <button class="chip" data-m="he2en" aria-pressed="false">Hear עברית</button>
+      <button class="chip" data-m="mix" aria-pressed="true">Mix</button>
+    </div>
+    <div class="stage">
+      <div class="top"><span id="stars">⭐ 0</span><span class="langbadge" id="badge"></span></div>
+      <button class="ask" id="ask" aria-label="Hear the word again">🔊</button>
+      <p class="word" id="word"></p>
+      <div class="opts" id="opts"></div>
+      <p class="reveal" id="reveal"></p>
+      <button class="next" id="next" hidden>Next</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const W_OLD=[
+["dog","🐶","כֶּלֶב"],["cat","🐱","חָתוּל"],["apple","🍎","תַּפּוּחַ"],["banana","🍌","בָּנָנָה"],
+["water","💧","מַיִם"],["sun","☀️","שֶׁמֶשׁ"],["moon","🌙","יָרֵחַ"],["car","🚗","מְכוֹנִית"],
+["ball","⚽","כַּדּוּר"],["fish","🐟","דָּג"],["bird","🐦","צִפּוֹר"],["star","⭐","כּוֹכָב"],
+["flower","🌸","פֶּרַח"],["milk","🥛","חָלָב"]
+];
+const W=[
+["dog","🐶","כֶּלֶב","animals"],["cat","🐱","חָתוּל","animals"],["cow","🐮","פָּרָה","animals"],["horse","🐴","סוּס","animals"],["pig","🐷","חֲזִיר","animals"],
+["sheep","🐑","כֶּבֶשׂ","animals"],["chicken","🐔","תַּרְנְגֹלֶת","animals"],["duck","🦆","בַּרְוָז","animals"],["rabbit","🐰","אַרְנָב","animals"],["mouse","🐭","עַכְבָּר","animals"],
+["fish","🐟","דָּג","animals"],["bird","🐦","צִפּוֹר","animals"],["frog","🐸","צְפַרְדֵּעַ","animals"],["bear","🐻","דֹּב","animals"],["lion","🦁","אַרְיֵה","animals"],
+["tiger","🐯","נָמֵר","animals"],["elephant","🐘","פִּיל","animals"],["monkey","🐵","קוֹף","animals"],["giraffe","🦒","גִּ'ירָפָה","animals"],["zebra","🦓","זֶבְּרָה","animals"],
+["snake","🐍","נָחָשׁ","animals"],["turtle","🐢","צָב","animals"],["butterfly","🦋","פַּרְפַּר","animals"],["bee","🐝","דְּבוֹרָה","animals"],["spider","🕷️","עַכָּבִישׁ","animals"],
+["whale","🐳","לִוְיָתָן","animals"],["dolphin","🐬","דּוֹלְפִין","animals"],["penguin","🐧","פִּינְגְוִין","animals"],["owl","🦉","יַנְשׁוּף","animals"],["ant","🐜","נְמָלָה","animals"],
+["apple","🍎","תַּפּוּחַ","food"],["banana","🍌","בָּנָנָה","food"],["orange","🍊","תַּפּוּז","food"],["grapes","🍇","עֲנָבִים","food"],["strawberry","🍓","תּוּת","food"],
+["watermelon","🍉","אֲבַטִּיחַ","food"],["lemon","🍋","לִימוֹן","food"],["pear","🍐","אָגָס","food"],["peach","🍑","אֲפַרְסֵק","food"],["cherries","🍒","דֻּבְדְּבָנִים","food"],
+["carrot","🥕","גֶּזֶר","food"],["tomato","🍅","עַגְבָנִיָּה","food"],["cucumber","🥒","מְלָפְפוֹן","food"],["potato","🥔","תַּפּוּחַ אֲדָמָה","food"],["corn","🌽","תִּירָס","food"],
+["broccoli","🥦","בְּרוֹקוֹלִי","food"],["avocado","🥑","אָבוֹקָדוֹ","food"],["bread","🍞","לֶחֶם","food"],["cheese","🧀","גְּבִינָה","food"],["egg","🥚","בֵּיצָה","food"],
+["milk","🥛","חָלָב","food"],["water","💧","מַיִם","food"],["rice","🍚","אֹרֶז","food"],["pasta","🍝","פַּסְטָה","food"],["pizza","🍕","פִּיצָה","food"],
+["cookie","🍪","עוּגִיָּה","food"],["cake","🎂","עוּגָה","food"],["ice cream","🍦","גְּלִידָה","food"],["honey","🍯","דְּבַשׁ","food"],["soup","🍲","מָרָק","food"],
+["sun","☀️","שֶׁמֶשׁ","things"],["moon","🌙","יָרֵחַ","things"],["star","⭐","כּוֹכָב","things"],["cloud","☁️","עָנָן","things"],["rain","🌧️","גֶּשֶׁם","things"],
+["snow","❄️","שֶׁלֶג","things"],["rainbow","🌈","קֶשֶׁת בֶּעָנָן","things"],["tree","🌳","עֵץ","things"],["flower","🌸","פֶּרַח","things"],["fire","🔥","אֵשׁ","things"],
+["mountain","⛰️","הַר","things"],["sea","🌊","יָם","things"],["car","🚗","מְכוֹנִית","things"],["bus","🚌","אוֹטוֹבּוּס","things"],["train","🚆","רַכֶּבֶת","things"],
+["airplane","✈️","מָטוֹס","things"],["boat","⛵","סִירָה","things"],["bicycle","🚲","אוֹפַנַּיִם","things"],["ball","⚽","כַּדּוּר","things"],["balloon","🎈","בָּלוֹן","things"],
+["book","📖","סֵפֶר","things"],["house","🏠","בַּיִת","things"],["door","🚪","דֶּלֶת","things"],["bed","🛏️","מִטָּה","things"],["chair","🪑","כִּסֵּא","things"],
+["clock","⏰","שָׁעוֹן","things"],["phone","📞","טֶלֶפוֹן","things"],["key","🔑","מַפְתֵּחַ","things"],["hat","👒","כּוֹבַע","things"],["shoe","👟","נַעַל","things"],
+["shirt","👕","חֻלְצָה","things"],["glasses","👓","מִשְׁקָפַיִם","things"],["umbrella","☂️","מִטְרִיָּה","things"],["gift","🎁","מַתָּנָה","things"],["heart","❤️","לֵב","things"],
+["hand","✋","יָד","things"],["eye","👁️","עַיִן","things"],["nose","👃","אַף","things"],["ear","👂","אֹזֶן","things"],["mouth","👄","פֶּה","things"],
+["run","🏃","לָרוּץ","verbs"],["walk","🚶","לָלֶכֶת","verbs"],["jump","🤸","לִקְפֹּץ","verbs"],["sit","💺","לָשֶׁבֶת","verbs"],["stand","🧍","לַעֲמֹד","verbs"],
+["eat","🍽️","לֶאֱכֹל","verbs"],["drink","🥤","לִשְׁתּוֹת","verbs"],["sleep","😴","לִישֹׁן","verbs"],["wake up","🌅","לְהִתְעוֹרֵר","verbs"],["swim","🏊","לִשְׂחוֹת","verbs"],
+["fly","🕊️","לָעוּף","verbs"],["climb","🧗","לְטַפֵּס","verbs"],["dance","💃","לִרְקֹד","verbs"],["sing","🎤","לָשִׁיר","verbs"],["laugh","😂","לִצְחֹק","verbs"],
+["cry","😢","לִבְכּוֹת","verbs"],["smile","😊","לְחַיֵּךְ","verbs"],["hug","🤗","לְחַבֵּק","verbs"],["kiss","😘","לְנַשֵּׁק","verbs"],["clap","👏","לִמְחֹא כַּפַּיִם","verbs"],
+["wave","👋","לְנַפְנֵף","verbs"],["look","👀","לְהַסְתַּכֵּל","verbs"],["listen","🎧","לְהַקְשִׁיב","verbs"],["talk","🗣️","לְדַבֵּר","verbs"],["read","📚","לִקְרֹא","verbs"],
+["write","✏️","לִכְתֹּב","verbs"],["draw","🖍️","לְצַיֵּר","verbs"],["play","🧸","לְשַׂחֵק","verbs"],["open","📂","לִפְתֹּחַ","verbs"],["close","📕","לִסְגֹּר","verbs"],
+["give","🤲","לָתֵת","verbs"],["share","🤝","לְשַׁתֵּף","verbs"],["throw","⚾","לִזְרֹק","verbs"],["catch","🧤","לִתְפֹּס","verbs"],["kick","🦵","לִבְעֹט","verbs"],
+["wash","🧼","לִרְחֹץ","verbs"],["brush","🪥","לְצַחְצֵחַ","verbs"],["cook","🍳","לְבַשֵּׁל","verbs"],["clean","🧹","לְנַקּוֹת","verbs"],["cut","✂️","לָגְזֹר","verbs"],
+["build","🧱","לִבְנוֹת","verbs"],["paint","🎨","לִצְבֹּעַ","verbs"],["ride","🚴","לִרְכֹּב","verbs"],["hide","🙈","לְהִסְתַּתֵּר","verbs"],["find","🔍","לִמְצֹא","verbs"],
+["think","🤔","לַחֲשֹׁב","verbs"],["wait","⏳","לְחַכּוֹת","verbs"],["help","🙌","לַעֲזֹר","verbs"],["shout","📢","לִצְעֹק","verbs"],["whisper","🤫","לִלְחֹשׁ","verbs"],
+["sneeze","🤧","לְהִתְעַטֵּשׁ","verbs"],["yawn","🥱","לְפַהֵק","verbs"],["shower","🚿","לְהִתְקַלֵּחַ","verbs"],["get dressed","👗","לְהִתְלַבֵּשׁ","verbs"],["stop","🛑","לַעֲצֹר","verbs"],
+["buy","🛍️","לִקְנוֹת","verbs"],["turn on","💡","לְהַדְלִיק","verbs"],["mix","🥣","לְעָרֵב","verbs"],["plant","🌱","לִנְטֹעַ","verbs"],["go fishing","🎣","לָדוּג","verbs"],
+["red","🔴","אָדֹם","colors"],["blue","🔵","כָּחֹל","colors"],["green","🟢","יָרֹק","colors"],["yellow","🟡","צָהֹב","colors"],["orange color","🟠","כָּתֹם","colors"],
+["purple","🟣","סָגֹל","colors"],["brown","🟤","חוּם","colors"],["black","⚫","שָׁחֹר","colors"],["white","⚪","לָבָן","colors"],["pink","🎀","וָרֹד","colors"],
+["mom","👩","אִמָּא","family"],["dad","👨","אַבָּא","family"],["baby","👶","תִּינוֹק","family"],["grandma","👵","סַבְתָּא","family"],["grandpa","👴","סַבָּא","family"],
+["boy","👦","יֶלֶד","family"],["girl","👧","יַלְדָּה","family"],["family","👪","מִשְׁפָּחָה","family"],["friend","🧑‍🤝‍🧑","חָבֵר","family"],["doctor","👨‍⚕️","רוֹפֵא","family"],
+["happy","😄","שָׂמֵחַ","feelings"],["sad","🙁","עָצוּב","feelings"],["angry","😠","כּוֹעֵס","feelings"],["scared","😨","מְפֻחָד","feelings"],["tired","😪","עָיֵף","feelings"],
+["hungry","🤤","רָעֵב","feelings"],["surprised","😮","מֻפְתָּע","feelings"],["sick","🤒","חוֹלֶה","feelings"],["cold","🥶","קַר","feelings"],["hot","🥵","חַם","feelings"],
+["one","1️⃣","אַחַת","numbers"],["two","2️⃣","שְׁתַּיִם","numbers"],["three","3️⃣","שָׁלוֹשׁ","numbers"],["four","4️⃣","אַרְבַּע","numbers"],["five","5️⃣","חָמֵשׁ","numbers"],
+["six","6️⃣","שֵׁשׁ","numbers"],["seven","7️⃣","שֶׁבַע","numbers"],["eight","8️⃣","שְׁמוֹנֶה","numbers"],["nine","9️⃣","תֵּשַׁע","numbers"],["ten","🔟","עֶשֶׂר","numbers"]
+];
+const $=s=>document.querySelector(s);
+const strip=s=>s.replace(/[\u0591-\u05C7]/g,'');
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* ---- sound ---- */
+let voices=[];
+const isHe=v=>/^(he|iw)/i.test(v.lang);
+function loadVoices(){
+  if(!('speechSynthesis' in window))return;
+  voices=speechSynthesis.getVoices();
+  $('#note').hidden=voices.length===0||voices.some(isHe);
+}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=loadVoices;loadVoices();}
+function speak(text,lang){
+  return new Promise(res=>{
+    if(!('speechSynthesis' in window)){res();return;}
+    try{
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(lang==='he'?strip(text):text);
+      u.lang=lang==='he'?'he-IL':'en-US';u.rate=.8;u.pitch=1.1;
+      const v=voices.find(v=>lang==='he'?isHe(v):/^en/i.test(v.lang));
+      if(v)u.voice=v;
+      u.onend=u.onerror=()=>res();
+      speechSynthesis.speak(u);
+      setTimeout(res,4500);
+    }catch(e){res();}
+  });
+}
+let ac;
+function tone(freqs,len){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{
+      const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;
+      o.type='sine';o.frequency.value=f;o.connect(g);g.connect(ac.destination);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,t+(len||.3));
+      o.start(t);o.stop(t+(len||.3)+.02);
+    });
+  }catch(e){}
+}
+
+/* ---- tabs ---- */
+function show(tab){
+  $('#learn').hidden=tab!=='learn';$('#play').hidden=tab!=='play';
+  $('#tLearn').setAttribute('aria-selected',tab==='learn');
+  $('#tPlay').setAttribute('aria-selected',tab==='play');
+  clearTimeout(timer);
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  if(tab==='play')nextQ();
+}
+$('#tLearn').onclick=()=>show('learn');
+$('#tPlay').onclick=()=>show('play');
+
+/* ---- learn ---- */
+let sel=-1;
+const grid=$('#grid');
+let cat='all';
+const pool=()=>[...W.keys()].filter(i=>cat==='all'||W[i][3]===cat);
+function renderGrid(){
+  grid.innerHTML='';
+  pool().forEach(i=>{
+    const w=W[i],b=document.createElement('button');
+    b.className='card';b.dataset.i=i;b.style.setProperty('--h',(i*47)%360);b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="e">'+w[1]+'</span><span class="w">'+w[0]+'</span><span class="h" lang="he">'+w[2]+'</span>';
+    b.onclick=()=>pickCard(i);
+    grid.appendChild(b);
+  });
+}
+$('#cats').onclick=e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  cat=b.dataset.c;
+  document.querySelectorAll('#cats .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  sel=-1;$('#lBig').textContent='👆';$('#lHint').textContent='Pick a picture';
+  $('#lEn').hidden=true;$('#lHe').hidden=true;
+  renderGrid();
+  if(!$('#play').hidden)nextQ();
+};
+renderGrid();
+async function pickCard(i){
+  sel=i;const w=W[i];
+  [...grid.children].forEach(c=>c.setAttribute('aria-pressed',+c.dataset.i===i));
+  $('#lBig').textContent=w[1];$('#lHint').textContent='Tap a word to hear it again';
+  $('#lEn').hidden=false;$('#lHe').hidden=false;
+  $('#lEn').textContent='🔊 '+w[0];
+  $('#lHe').textContent='🔊 '+w[2];$('#lHe').lang='he';
+  await speak(w[0],'en');
+  if(sel===i)speak(w[2],'he');
+}
+$('#lEn').onclick=()=>sel>=0&&speak(W[sel][0],'en');
+$('#lHe').onclick=()=>sel>=0&&speak(W[sel][2],'he');
+
+/* ---- play ---- */
+let mode='mix',ans=0,last=-1,qlang='en',locked=false,stars=0,timer;
+$('#modes').onclick=e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  mode=b.dataset.m;
+  [...document.querySelectorAll('#modes .chip')].forEach(c=>c.setAttribute('aria-pressed',c===b));
+  nextQ();
+};
+function say(){speak(W[ans][qlang==='en'?0:2],qlang);}
+function nextQ(){
+  clearTimeout(timer);locked=false;
+  const order=shuffle(pool());
+  ans=order[0]===last?order[1]:order[0];last=ans;
+  const options=shuffle([ans,...order.filter(i=>i!==ans).slice(0,2)]);
+  qlang=mode==='mix'?(Math.random()<.5?'en':'he'):(mode==='en2he'?'en':'he');
+  $('#badge').textContent=qlang==='en'?'English':'עברית';
+  $('#word').textContent=W[ans][qlang==='en'?0:2];
+  $('#word').lang=qlang;
+  $('#reveal').textContent='';$('#next').hidden=true;
+  const box=$('#opts');box.innerHTML='';
+  options.forEach(i=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=W[i][1];
+    b.setAttribute('aria-label','picture');
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  say();
+}
+async function choose(i,btn){
+  if(locked)return;
+  if(i!==ans){
+    tone([260],.25);btn.classList.add('wobble');
+    setTimeout(()=>btn.classList.remove('wobble'),450);
+    setTimeout(say,500);return;
+  }
+  locked=true;tone([523,659,784],.35);btn.classList.add('win');
+  stars++;$('#stars').textContent='⭐ '+stars;
+  const other=qlang==='en'?'he':'en',w=W[ans];
+  $('#reveal').innerHTML=w[1]+' &nbsp;'+w[0]+' = <span lang="he">'+w[2]+'</span>';
+  $('#next').hidden=false;
+  await speak(w[other==='en'?0:2],other);
+  if(locked){$('#reveal').innerHTML+='<br><small>Now you say it! 🎤</small>';timer=setTimeout(nextQ,3500);}
+}
+$('#ask').onclick=say;
+$('#next').onclick=nextQ;
+</script>
+</body>
+</html>
